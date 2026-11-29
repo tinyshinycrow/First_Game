@@ -19,7 +19,29 @@ if place_meeting(x, y + yspeed, obj_wall) == true {
     yspeed = 0;
 }
 
+// move the player
 x += xspeed;
 // equal to x = x + xspeed;
 y += yspeed;
 // x and y are built into gamemaker and add the speed to the object
+
+
+// set sprite
+// determining where sprite is facing:
+// if statement: sprite direction = first key pressed, even if another is held down after
+if yspeed == 0 {
+    if xspeed > 0 {face = RIGHT};
+    if xspeed < 0 {face = LEFT};
+    }
+// when sprite is facing opposite direction to diagonal movement, will switch to correct direction
+if xspeed > 0 && face == LEFT {face = RIGHT};
+if xspeed < 0 && face == RIGHT {face = LEFT};
+
+if xspeed == 0 {
+    if yspeed > 0 {face = DOWN};
+    if yspeed < 0 {face = UP};
+    }
+if yspeed > 0 && face == UP {face = DOWN};
+if yspeed < 0 && face == DOWN {face = UP};
+// then game will set to correct player sprite:
+sprite_index = sprite[face];

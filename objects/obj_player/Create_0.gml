@@ -1,7 +1,7 @@
 xspeed = 0;
 yspeed = 0;
 
-move_speed = 1;
+move_speed = 5;
 
 // array - set macros, put in brackets
 sprite[RIGHT] = spr_player_right;
